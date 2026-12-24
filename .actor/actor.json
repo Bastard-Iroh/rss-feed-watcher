@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "rss-feed-watcher",
+  "title": "RSS & Atom Feed Watcher (Only What's New)",
+  "description": "Monitor public RSS 2.0, RSS 1.0/RDF, and Atom 1.0 feeds with stateful deduplication so scheduled runs and AI agents receive only brand-new or updated posts.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "project_empty",
+    "generatedBy": "Cursor"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  }
+}

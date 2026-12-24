@@ -1,0 +1,106 @@
+{
+  "title": "RSS & Atom Feed Watcher Input",
+  "description": "Monitor one or more public RSS 2.0, RSS 1.0/RDF, or Atom 1.0 feeds and output only brand-new items using stateful Key-Value Store deduplication. Free Apify plan preview is capped at 2 feeds, 20 items per run, and stateless preview mode (saved deduplication requires a paid Apify plan).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "feedUrls": {
+      "title": "Feed URLs",
+      "type": "array",
+      "description": "One or more public HTTP/HTTPS RSS 2.0, RSS 1.0/RDF, or Atom 1.0 feed URLs to monitor. Free-plan preview runs evaluate up to 2 feeds.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+        "https://www.githubstatus.com/history.atom"
+      ],
+      "default": [
+        "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+        "https://www.githubstatus.com/history.atom"
+      ],
+      "minItems": 1
+    },
+    "onlyNew": {
+      "title": "Only What's New (Stateful Deduplication)",
+      "type": "boolean",
+      "description": "Remember previously emitted item IDs in a named Apify Key-Value Store and return only brand-new posts on subsequent runs. Automatically disabled on free-plan preview runs.",
+      "default": true
+    },
+    "detectUpdates": {
+      "title": "Detect Item Updates",
+      "type": "boolean",
+      "description": "When Only What's New is enabled, also emit previously seen items if their title, link, or updated timestamp changed (changeType: 'updated').",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist seen item IDs across scheduled runs (letters, numbers, and hyphens only).",
+      "editor": "textfield",
+      "default": "rss-feed-watcher-state",
+      "prefill": "rss-feed-watcher-state"
+    },
+    "stateKey": {
+      "title": "State Record Key",
+      "type": "string",
+      "description": "Key name inside the state Key-Value Store. Use different keys to isolate independent watchlists.",
+      "editor": "textfield",
+      "default": "SEEN_ITEMS",
+      "prefill": "SEEN_ITEMS"
+    },
+    "keywords": {
+      "title": "Include Keywords",
+      "type": "array",
+      "description": "Optional case-insensitive keywords matched against title, summary, and categories. If set, an item must match at least one keyword.",
+      "editor": "stringList",
+      "default": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude Keywords",
+      "type": "array",
+      "description": "Optional case-insensitive keywords. Items matching any excluded keyword in title, summary, or categories are skipped.",
+      "editor": "stringList",
+      "default": []
+    },
+    "lookbackHours": {
+      "title": "Lookback Window (Hours)",
+      "type": "integer",
+      "description": "Optional cutoff in hours. Set to 0 to disable. Items with a valid published or updated timestamp older than this window are skipped.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 8760
+    },
+    "maxItemsPerFeed": {
+      "title": "Max Items Per Feed",
+      "type": "integer",
+      "description": "Maximum number of matching items to emit from any single feed in one run.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "maxTotalItems": {
+      "title": "Max Total Items",
+      "type": "integer",
+      "description": "Maximum total items to emit across all feeds in one run. Free-plan preview runs are capped at 20 items.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "includeFullContent": {
+      "title": "Include Full Content",
+      "type": "boolean",
+      "description": "Include sanitized full feed content (content:encoded / Atom content) up to 8,000 characters in summary instead of a concise 1,000-character excerpt.",
+      "default": false
+    },
+    "requestTimeoutSecs": {
+      "title": "Request Timeout (Seconds)",
+      "type": "integer",
+      "description": "HTTP timeout per feed request in seconds.",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 60
+    }
+  },
+  "required": [
+    "feedUrls"
+  ]
+}

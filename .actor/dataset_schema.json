@@ -1,0 +1,166 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [],
+    "properties": {
+      "feedUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Feed URL"
+      },
+      "feedTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Feed Title"
+      },
+      "feedLink": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Feed Link"
+      },
+      "itemId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Item ID"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Title"
+      },
+      "link": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Item Link"
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Published At (ISO-8601)"
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Updated At (ISO-8601)"
+      },
+      "author": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Author"
+      },
+      "categories": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Categories",
+        "items": {
+          "type": "string"
+        }
+      },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Summary"
+      },
+      "enclosureUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Enclosure URL"
+      },
+      "changeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Change Type",
+        "enum": [
+          "new",
+          "updated",
+          null
+        ]
+      },
+      "fetchedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Fetched At (ISO-8601)"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "changeType",
+          "publishedAt",
+          "feedTitle",
+          "title",
+          "link",
+          "categories",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "changeType": {
+            "label": "Change",
+            "format": "text"
+          },
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "feedTitle": {
+            "label": "Feed",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "link": {
+            "label": "Link",
+            "format": "link"
+          },
+          "categories": {
+            "label": "Categories",
+            "format": "array"
+          },
+          "summary": {
+            "label": "Summary",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "RSS & Atom Feed Watcher Storage",
+  "description": "Run summary metadata and persistent deduplication state.",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Execution metrics, per-feed status, duplicates skipped, and billing event counts.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    },
+    "seenItems": {
+      "title": "Seen Items State",
+      "description": "Map of canonical itemId to firstSeen, lastSeen, and contentHash used for Only What's New deduplication.",
+      "key": "SEEN_ITEMS",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

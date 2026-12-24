@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "RSS & Atom Feed Watcher Output",
+  "description": "Normalized new or updated RSS/Atom feed items and execution summary.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Feed Items",
+      "description": "Dataset containing normalized new or updated feed items.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of feeds checked, items emitted, duplicates skipped, and billing events.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}
